@@ -1,0 +1,13 @@
+{
+  "name": "pixel-market",
+  "version": "2.0.0",
+  "description": "A pixel-style simulated stock market with a fixed supply of pretend money",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4"
+  }
+}
