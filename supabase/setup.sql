@@ -187,7 +187,7 @@ end $$;
 create or replace function market.lock() returns void language sql set search_path = '' as
 $$ select pg_advisory_xact_lock(7245501) $$;
 create or replace function market.changed() returns void language sql set search_path = '' as
-$$ update market.version set n = n + 1 $$;
+$$ update market.version set n = n + 1 where n is not null $$;
 
 -- ---------- price maths (docs/curve.js must match) ----------
 

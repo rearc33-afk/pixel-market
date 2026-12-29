@@ -269,3 +269,10 @@ test('hundreds of random actions never create or destroy a cent, and previews ma
   }
   for (const k of ['buy', 'sell', 'send', 'decide', 'wait', 'close']) assert.ok(happened[k] > 3, `${k} barely ran`);
 });
+
+test('every update and delete has a where, because Supabase refuses ones that do not', () => {
+  const code = SQL.replace(/--.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/do update\s+set/g, '');
+  const found = code.match(/\b(update\s+market\.|delete\s+from\s+market\.)[^;]*?(;|\$\$)/g);
+  assert.ok(found.length > 20);
+  assert.deepEqual(found.filter((s) => !/\bwhere\b/.test(s)), []);
+});
